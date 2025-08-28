@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}CheapFlix - Affordable Streaming for Everyone{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-background">
+        <img src="{{ url_for('static', filename='images/hero-bg.jpg') }}" alt="Hero Background" class="hero-image">
+    </div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title">Unlimited movies, TV shows, and more.</h1>
+            <p class="hero-subtitle">Watch anywhere. Cancel anytime.</p>
+            <div class="hero-actions">
+                {% if session.user_id %}
+                <a href="{{ url_for('dashboard') }}" class="primary-button">Go to Dashboard</a>
+                {% else %}
+                <a href="{{ url_for('register') }}" class="primary-button">Get Started</a>
+                <a href="{{ url_for('login') }}" class="secondary-button">Sign In</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="features-container">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-tv"></i>
+            </div>
+            <h3 class="feature-title">Watch on your TV</h3>
+            <p class="feature-description">Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-download"></i>
+            </div>
+            <h3 class="feature-title">Download your shows</h3>
+            <p class="feature-description">Save your favorites easily and always have something to watch.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3 class="feature-title">Watch everywhere</h3>
+            <p class="feature-description">Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-child"></i>
+            </div>
+            <h3 class="feature-title">Create profiles for kids</h3>
+            <p class="feature-description">Send kids on adventures with their favorite characters in a space made just for them.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Subscription Tiers Section -->
+<section class="subscription-preview-section">
+    <div class="subscription-preview-container">
+        <h2 class="section-title">Choose Your Plan</h2>
+        <p class="section-subtitle">Flexible options to fit your streaming needs</p>
+        
+        <div class="subscription-tiers">
+            <div class="tier-card">
+                <div class="tier-header">
+                    <h3 class="tier-name">Basic</h3>
+                    <div class="tier-price">£4.99<span class="tier-period">/month</span></div>
+                </div>
+                <ul class="tier-features">
+                    <li class="tier-feature"><i class="fas fa-check"></i> Single device streaming</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> Full HD resolution</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> Unlimited movies & TV shows</li>
+                    <li class="tier-feature disabled"><i class="fas fa-times"></i> Download for offline viewing</li>
+                    <li class="tier-feature disabled"><i class="fas fa-times"></i> Multiple devices</li>
+                </ul>
+                <a href="{{ url_for('subscription') }}" class="tier-button">Learn More</a>
+            </div>
+            
+            <div class="tier-card featured">
+                <div class="tier-badge">Most Popular</div>
+                <div class="tier-header">
+                    <h3 class="tier-name">Standard</h3>
+                    <div class="tier-price">£7.99<span class="tier-period">/month</span></div>
+                </div>
+                <ul class="tier-features">
+                    <li class="tier-feature"><i class="fas fa-check"></i> Single device streaming</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> Full HD resolution</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> Unlimited movies & TV shows</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> Download for offline viewing</li>
+                    <li class="tier-feature disabled"><i class="fas fa-times"></i> Multiple devices</li>
+                </ul>
+                <a href="{{ url_for('subscription') }}" class="tier-button">Learn More</a>
+            </div>
+            
+            <div class="tier-card">
+                <div class="tier-header">
+                    <h3 class="tier-name">Premium</h3>
+                    <div class="tier-price">£9.99<span class="tier-period">/month</span></div>
+                </div>
+                <ul class="tier-features">
+                    <li class="tier-feature"><i class="fas fa-check"></i> Up to 3 devices simultaneously</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> Full HD & 4K Ultra HD</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> Unlimited movies & TV shows</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> Download for offline viewing</li>
+                    <li class="tier-feature"><i class="fas fa-check"></i> No device switch waiting period</li>
+                </ul>
+                <a href="{{ url_for('subscription') }}" class="tier-button">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+    <div class="faq-container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is CheapFlix?</button>
+                <div class="faq-answer">
+                    <p>CheapFlix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries, and more on thousands of internet-connected devices.</p>
+                    <p>You can watch as much as you want, whenever you want without a single commercial – all for one low monthly price. There's always something new to discover and new TV shows and movies are added every week!</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">How much does CheapFlix cost?</button>
+                <div class="faq-answer">
+                    <p>Watch CheapFlix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from £4.99 to £9.99 a month. No extra costs, no contracts.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Where can I watch?</button>
+                <div class="faq-answer">
+                    <p>Watch anywhere, anytime. Sign in with your CheapFlix account to watch instantly on the web at cheapflix.com from your personal computer or on any internet-connected device that offers the CheapFlix app, including smart TVs, smartphones, tablets, streaming media players and game consoles.</p>
+                    <p>You can also download your favorite shows with the iOS, Android, or Windows 10 app. Use downloads to watch while you're on the go and without an internet connection. Take CheapFlix with you anywhere.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">How do I cancel?</button>
+                <div class="faq-answer">
+                    <p>CheapFlix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks. There are no cancellation fees – start or stop your account anytime.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">What can I watch on CheapFlix?</button>
+                <div class="faq-answer">
+                    <p>CheapFlix has an extensive library of feature films, documentaries, TV shows, anime, award-winning CheapFlix originals, and more. Watch as much as you want, anytime you want.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Is CheapFlix good for kids?</button>
+                <div class="faq-answer">
+                    <p>The CheapFlix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and movies in their own space.</p>
+                    <p>Kids profiles come with PIN-protected parental controls that let you restrict the maturity rating of content kids can watch and block specific titles you don't want kids to see.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq-cta">
+            <h3>Ready to watch? Enter your email to create or restart your membership.</h3>
+            <div class="email-form">
+                <input type="email" placeholder="Email address" class="email-input">
+                <button class="email-submit">Get Started</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}

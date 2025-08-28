@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}CheapFlix - Payment{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/payment.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="payment-section">
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1 class="payment-title">Complete Your Subscription</h1>
+            <p class="payment-subtitle">You're one step away from unlimited entertainment</p>
+        </div>
+        
+        <div class="payment-content">
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <div class="summary-header">
+                    <h2 class="summary-title">Order Summary</h2>
+                </div>
+                
+                <div class="summary-content">
+                    <div class="plan-details">
+                        <div class="plan-info">
+                            <h3 class="plan-name">{{ tier.name }}</h3>
+                            <div class="plan-price">£{{ "%.2f"|format(tier.price) }}<span class="plan-period">/month</span></div>
+                        </div>
+                        
+                        <div class="plan-features">
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    {{ tier.max_devices }} device{{ 's' if tier.max_devices > 1 else '' }} streaming
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    Full HD resolution
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    Unlimited movies & TV shows
+                                </li>
+                                {% if tier.can_download %}
+                                <li class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    Download for offline viewing
+                                </li>
+                                {% endif %}
+                                {% if tier.device_switch_wait_days == 0 %}
+                                <li class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    No device switch waiting period
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="price-breakdown">
+                        <div class="price-row">
+                            <span class="price-label">Subtotal</span>
+                            <span class="price-value">£{{ "%.2f"|format(tier.price) }}</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="price-label">Tax</span>
+                            <span class="price-value">£0.00</span>
+                        </div>
+                        <div class="price-row total">
+                            <span class="price-label">Total</span>
+                            <span class="price-value">£{{ "%.2f"|format(tier.price) }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Form -->
+            <div class="payment-form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Payment Method</h2>
+                </div>
+                
+                <form method="POST" action="{{ url_for('payment', tier_id=tier.id) }}" class="payment-form">
+                    <div class="payment-methods">
+                        <div class="method-tabs">
+                            <button type="button" class="method-tab active" data-method="card">
+                                <i class="fas fa-credit-card"></i> Credit/Debit Card
+                            </button>
+                            <button type="button" class="method-tab" data-method="paypal">
+                                <i class="fab fa-paypal"></i> PayPal
+                            </button>
+                            <button type="button" class="method-tab" data-method="googlepay">
+                                <i class="fab fa-google-pay"></i> Google Pay
+                            </button>
+                        </div>
+                        
+                        <!-- Card Payment -->
+                        <div class="method-content active" id="card-payment">
+                            <div class="form-group">
+                                <label for="card-number" class="form-label">Card Number</label>
+                                <input type="text" id="card-number" name="card_number" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry-date" class="form-label">Expiry Date</label>
+                                    <input type="text" id="expiry-date" name="expiry_date" class="form-input" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv" class="form-label">CVV</label>
+                                    <input type="text" id="cvv" name="cvv" class="form-input" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="card-name" class="form-label">Name on Card</label>
+                                <input type="text" id="card-name" name="card_name" class="form-input" placeholder="John Doe" required>
+                            </div>
+                        </div>
+                        
+                        <!-- PayPal Payment -->
+                        <div class="method-content" id="paypal-payment">
+                            <div class="paypal-info">
+                                <p>You will be redirected to PayPal to complete your payment.</p>
+                                <div class="paypal-button">
+                                    <i class="fab fa-paypal"></i> Pay with PayPal
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Google Pay Payment -->
+                        <div class="method-content" id="googlepay-payment">
+                            <div class="googlepay-info">
+                                <p>Pay quickly and securely with Google Pay.</p>
+                                <div class="googlepay-button">
+                                    <i class="fab fa-google-pay"></i> Pay with Google Pay
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="billing-address">
+                        <h3 class="billing-title">Billing Address</h3>
+                        
+                        <div class="form-group">
+                            <label for="billing-address" class="form-label">Address</label>
+                            <input type="text" id="billing-address" name="billing_address" class="form-input" placeholder="123 Main St" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="billing-city" class="form-label">City</label>
+                                <input type="text" id="billing-city" name="billing_city" class="form-input" placeholder="New York" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="billing-postcode" class="form-label">Postcode</label>
+                                <input type="text" id="billing-postcode" name="billing_postcode" class="form-input" placeholder="10001" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="billing-country" class="form-label">Country</label>
+                            <select id="billing-country" name="billing_country" class="form-select" required>
+                                <option value="" disabled selected>Select Country</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="AU">Australia</option>
+                                <option value="DE">Germany</option>
+                                <option value="FR">France</option>
+                                <option value="IT">Italy</option>
+                                <option value="ES">Spain</option>
+                                <option value="JP">Japan</option>
+                                <option value="IN">India</option>
+                                <option value="BR">Brazil</option>
+                                <option value="MX">Mexico</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="save-payment" name="save_payment" class="form-checkbox">
+                            <label for="save-payment" class="checkbox-label">Save payment method for future transactions</label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="auto-renew" name="auto_renew" class="form-checkbox" checked>
+                            <label for="auto-renew" class="checkbox-label">Auto-renew subscription</label>
+                        </div>
+                        
+                        <button type="submit" class="payment-submit-button">Complete Payment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="payment-security">
+            <div class="security-item">
+                <i class="fas fa-lock"></i>
+                <span>Secure payment processing</span>
+            </div>
+            <div class="security-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>256-bit SSL encryption</span>
+            </div>
+            <div class="security-item">
+                <i class="fas fa-undo"></i>
+                <span>30-day money-back guarantee</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/payment.js') }}"></script>
+{% endblock %}

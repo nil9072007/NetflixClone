@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}CheapFlix - My Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Welcome back, {{ user.first_name }}!</h1>
+            <p class="dashboard-subtitle">Manage your subscription, devices, and viewing preferences</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- Subscription Card -->
+            <div class="dashboard-card subscription-card">
+                <div class="card-header">
+                    <h2 class="card-title">My Subscription</h2>
+                    <div class="card-actions">
+                        <a href="{{ url_for('subscription') }}" class="card-action">Change Plan</a>
+                    </div>
+                </div>
+                
+                <div class="card-content">
+                    {% if subscription %}
+                    <div class="subscription-info">
+                        <div class="subscription-tier">
+                            <h3 class="tier-name">{{ subscription.tier_name }}</h3>
+                            <div class="tier-price">£{{ "%.2f"|format(subscription.price) }}<span class="tier-period">/month</span></div>
+                        </div>
+                        
+                        <div class="subscription-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Next Billing Date:</span>
+                                <span class="detail-value">{{ subscription.end_date }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Max Devices:</span>
+                                <span class="detail-value">{{ subscription.max_devices }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Download Allowed:</span>
+                                <span class="detail-value">{{ 'Yes' if subscription.can_download else 'No' }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="no-subscription">
+                        <p>You don't have an active subscription.</p>
+                        <a href="{{ url_for('subscription') }}" class="primary-button">Subscribe Now</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Devices Card -->
+            <div class="dashboard-card devices-card">
+                <div class="card-header">
+                    <h2 class="card-title">My Devices</h2>
+                    <div class="card-actions">
+                        <button class="card-action" id="add-device-button">Add Device</button>
+                    </div>
+                </div>
+                
+                <div class="card-content">
+                    {% if devices %}
+                    <div class="devices-list">
+                        {% for device in devices %}
+                        <div class="device-item">
+                            <div class="device-icon">
+                                <i class="fas fa-tv"></i>
+                            </div>
+                            <div class="device-info">
+                                <h4 class="device-name">{{ device.name }}</h4>
+                                <p class="device-last-active">Last active: {{ device.last_active }}</p>
+                            </div>
+                            <div class="device-actions">
+                                <button class="device-action remove-device" data-device-id="{{ device.id }}">Remove</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="no-devices">
+                        <p>No devices registered yet.</p>
+                        <p>Add a device to start streaming.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Recent Activity Card -->
+            <div class="dashboard-card activity-card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Activity</h2>
+                </div>
+                
+                <div class="card-content">
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="activity-info">
+                                <h4 class="activity-title">Watched "Action Adventure"</h4>
+                                <p class="activity-time">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="activity-info">
+                                <h4 class="activity-title">Downloaded "Comedy Special"</h4>
+                                <p class="activity-time">Yesterday</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="activity-info">
+                                <h4 class="activity-title">Payment processed</h4>
+                                <p class="activity-time">3 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recommendations Card -->
+            <div class="dashboard-card recommendations-card">
+                <div class="card-header">
+                    <h2 class="card-title">Recommended for You</h2>
+                    <div class="card-actions">
+                        <a href="{{ url_for('movies') }}" class="card-action">View All</a>
+                    </div>
+                </div>
+                
+                <div class="card-content">
+                    <div class="movie-grid">
+                        <div class="movie-card">
+                            <img src="{{ url_for('static', filename='images/movie-posters/movie1.jpg') }}" alt="Movie 1" class="movie-poster">
+                            <div class="movie-overlay">
+                                <h4 class="movie-title">Action Movie</h4>
+                                <button class="play-button">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-card">
+                            <img src="{{ url_for('static', filename='images/movie-posters/movie2.jpg') }}" alt="Movie 2" class="movie-poster">
+                            <div class="movie-overlay">
+                                <h4 class="movie-title">Comedy Special</h4>
+                                <button class="play-button">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-card">
+                            <img src="{{ url_for('static', filename='images/movie-posters/movie3.jpg') }}" alt="Movie 3" class="movie-poster">
+                            <div class="movie-overlay">
+                                <h4 class="movie-title">Drama Series</h4>
+                                <button class="play-button">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-card">
+                            <img src="{{ url_for('static', filename='images/movie-posters/movie4.jpg') }}" alt="Movie 4" class="movie-poster">
+                            <div class="movie-overlay">
+                                <h4 class="movie-title">Sci-Fi Thriller</h4>
+                                <button class="play-button">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add Device Modal -->
+<div class="modal" id="add-device-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Add New Device</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="add-device-form">
+                <div class="form-group">
+                    <label for="device-name" class="form-label">Device Name</label>
+                    <input type="text" id="device-name" name="device-name" class="form-input" placeholder="e.g., Living Room TV" required>
+                </div>
+                <div class="form-group">
+                    <label for="device-type" class="form-label">Device Type</label>
+                    <select id="device-type" name="device-type" class="form-select" required>
+                        <option value="">Select Device Type</option>
+                        <option value="tv">TV</option>
+                        <option value="tablet">Tablet</option>
+                        <option value="phone">Phone</option>
+                        <option value="computer">Computer</option>
+                        <option value="gaming-console">Gaming Console</option>
+                    </select>
+                </div>
+                <button type="submit" class="primary-button">Add Device</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

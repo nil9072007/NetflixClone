@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}CheapFlix - Movies{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/movies.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="movies-section">
+    <div class="movies-container">
+        <div class="movies-header">
+            <h1 class="movies-title">Movies</h1>
+            <div class="movies-filters">
+                <div class="search-container">
+                    <input type="text" class="movies-search" placeholder="Search movies...">
+                    <button class="search-button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="filter-dropdown">
+                    <button class="filter-button">
+                        <span>Genre</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="filter-menu">
+                        <a href="#" class="filter-option" data-genre="all">All Genres</a>
+                        <a href="#" class="filter-option" data-genre="action">Action</a>
+                        <a href="#" class="filter-option" data-genre="comedy">Comedy</a>
+                        <a href="#" class="filter-option" data-genre="drama">Drama</a>
+                        <a href="#" class="filter-option" data-genre="horror">Horror</a>
+                        <a href="#" class="filter-option" data-genre="sci-fi">Sci-Fi</a>
+                        <a href="#" class="filter-option" data-genre="romance">Romance</a>
+                        <a href="#" class="filter-option" data-genre="thriller">Thriller</a>
+                        <a href="#" class="filter-option" data-genre="documentary">Documentary</a>
+                    </div>
+                </div>
+                
+                <div class="filter-dropdown">
+                    <button class="filter-button">
+                        <span>Sort By</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="filter-menu">
+                        <a href="#" class="sort-option" data-sort="newest">Newest</a>
+                        <a href="#" class="sort-option" data-sort="oldest">Oldest</a>
+                        <a href="#" class="sort-option" data-sort="title">Title</a>
+                        <a href="#" class="sort-option" data-sort="rating">Rating</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="movies-content">
+            <!-- Featured Movie -->
+            <div class="featured-movie">
+                <div class="featured-background">
+                    <img src="{{ url_for('static', filename='images/movie-posters/featured.jpg') }}" alt="Featured Movie" class="featured-image">
+                </div>
+                <div class="featured-content">
+                    <div class="featured-info">
+                        <h2 class="featured-title">Featured: Action Adventure</h2>
+                        <p class="featured-description">A thrilling action-packed adventure with stunning visuals and non-stop excitement.</p>
+                        <div class="featured-actions">
+                            <button class="play-button">
+                                <i class="fas fa-play"></i> Play
+                            </button>
+                            <button class="info-button">
+                                <i class="fas fa-info-circle"></i> More Info
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movies by Genre -->
+            <div class="genre-section">
+                <h2 class="genre-title">Action Movies</h2>
+                <div class="movie-row">
+                    {% for movie in movies[:5] %}
+                    <div class="movie-card">
+                        <img src="{{ url_for('static', filename='images/movie-posters/' + movie.title.lower().replace(' ', '-') + '.jpg') }}" alt="{{ movie.title }}" class="movie-poster">
+                        <div class="movie-overlay">
+                            <div class="movie-info">
+                                <h4 class="movie-title">{{ movie.title }}</h4>
+                                <div class="movie-meta">
+                                    <span class="movie-year">{{ movie.release_date[:4] if movie.release_date else '2023' }}</span>
+                                    <span class="movie-rating">8.5</span>
+                                </div>
+                            </div>
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Comedy Movies -->
+            <div class="genre-section">
+                <h2 class="genre-title">Comedy Movies</h2>
+                <div class="movie-row">
+                    {% for movie in movies[5:10] %}
+                    <div class="movie-card">
+                        <img src="{{ url_for('static', filename='images/movie-posters/' + movie.title.lower().replace(' ', '-') + '.jpg') }}" alt="{{ movie.title }}" class="movie-poster">
+                        <div class="movie-overlay">
+                            <div class="movie-info">
+                                <h4 class="movie-title">{{ movie.title }}</h4>
+                                <div class="movie-meta">
+                                    <span class="movie-year">{{ movie.release_date[:4] if movie.release_date else '2023' }}</span>
+                                    <span class="movie-rating">8.5</span>
+                                </div>
+                            </div>
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button class="load-more-button">Load More Movies</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/movies.js') }}"></script>
+{% endblock %}

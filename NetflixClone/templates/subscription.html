@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Netflix - Subscription Plans{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/subscription.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="subscription-section">
+    <div class="subscription-container">
+        <div class="subscription-header">
+            <h1 class="subscription-title">Choose Your Plan</h1>
+            <p class="subscription-subtitle">Flexible options to fit your streaming needs</p>
+        </div>
+        
+        <div class="subscription-plans">
+            <!-- Level 1 Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h2 class="plan-name">Basic</h2>
+                    <div class="plan-price">£4.99<span class="plan-period">/month</span></div>
+                </div>
+                <div class="plan-features">
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Single device streaming
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Full HD resolution
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Unlimited movies & TV shows
+                        </li>
+                        <li class="feature-item disabled">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                            </svg>
+                            Download for offline viewing
+                        </li>
+                        <li class="feature-item disabled">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                            </svg>
+                            Multiple devices
+                        </li>
+                    </ul>
+                </div>
+                <div class="plan-footer">
+                    <p class="plan-note">7-day device switch waiting period</p>
+                    <button class="plan-button" onclick="selectPlan(1)">Select Plan</button>
+                </div>
+            </div>
+            
+            <!-- Level 2 Plan -->
+            <div class="plan-card featured">
+                <div class="plan-badge">Most Popular</div>
+                <div class="plan-header">
+                    <h2 class="plan-name">Standard</h2>
+                    <div class="plan-price">£7.99<span class="plan-period">/month</span></div>
+                </div>
+                <div class="plan-features">
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Single device streaming
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Full HD resolution
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Unlimited movies & TV shows
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Download for offline viewing
+                        </li>
+                        <li class="feature-item disabled">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                            </svg>
+                            Multiple devices
+                        </li>
+                    </ul>
+                </div>
+                <div class="plan-footer">
+                    <p class="plan-note">7-day device switch waiting period</p>
+                    <button class="plan-button" onclick="selectPlan(2)">Select Plan</button>
+                </div>
+            </div>
+            
+            <!-- Level 3 Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h2 class="plan-name">Premium</h2>
+                    <div class="plan-price">£9.99<span class="plan-period">/month</span></div>
+                </div>
+                <div class="plan-features">
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Up to 3 devices simultaneously
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Full HD & 4K Ultra HD
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Unlimited movies & TV shows
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Download for offline viewing
+                        </li>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            No device switch waiting period
+                        </li>
+                    </ul>
+                </div>
+                <div class="plan-footer">
+                    <p class="plan-note">Best value for families</p>
+                    <button class="plan-button" onclick="selectPlan(3)">Select Plan</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subscription-info">
+            <h3 class="info-title">Subscription Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4 class="info-heading">Payment Methods</h4>
+                    <p class="info-text">We accept all major credit cards, debit cards, PayPal, and Google Pay.</p>
+                </div>
+                <div class="info-item">
+                    <h4 class="info-heading">Currency Conversion</h4>
+                    <p class="info-text">Prices shown in GBP. Automatic currency conversion available at checkout.</p>
+                </div>
+                <div class="info-item">
+                    <h4 class="info-heading">Cancellation Policy</h4>
+                    <p class="info-text">Cancel anytime. Access continues until the end of your billing period.</p>
+                </div>
+                <div class="info-item">
+                    <h4 class="info-heading">Receipts</h4>
+                    <p class="info-text">Digital receipts sent via email after each payment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/subscription.js') }}"></script>
+{% endblock %}

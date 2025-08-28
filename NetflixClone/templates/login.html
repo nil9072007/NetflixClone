@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}CheapFlix - Sign In{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-form-container">
+            <div class="auth-header">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CheapFlix" class="auth-logo">
+                <h1 class="auth-title">Sign In</h1>
+            </div>
+            
+            <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+                <div class="form-group">
+                    <input type="text" name="username" id="username" class="form-input" placeholder="Username or Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" name="password" id="password" class="form-input" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="auth-submit-button">Sign In</button>
+                
+                <div class="auth-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember" class="remember-checkbox">
+                        <label for="remember" class="remember-label">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Need help?</a>
+                </div>
+                
+                <div class="auth-divider">
+                    <span class="divider-text">OR</span>
+                </div>
+                
+                <div class="social-login">
+                    <button type="button" class="social-button facebook">
+                        <i class="fab fa-facebook-f"></i> Login with Facebook
+                    </button>
+                    <button type="button" class="social-button google">
+                        <i class="fab fa-google"></i> Login with Google
+                    </button>
+                </div>
+            </form>
+            
+            <div class="auth-footer">
+                <p>New to CheapFlix? <a href="{{ url_for('register') }}" class="auth-link">Sign up now</a>.</p>
+            </div>
+            
+            <div class="auth-recaptcha">
+                <p>This page is protected by Google reCAPTCHA to ensure you're not a bot. <a href="#">Learn more</a>.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}
